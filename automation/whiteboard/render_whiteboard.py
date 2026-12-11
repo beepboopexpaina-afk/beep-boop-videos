@@ -568,7 +568,7 @@ def render(spec, out, fps=30, stills=None):
     pr.stdin.close(); pr.wait()
     cmd = ["ffmpeg", "-v", "error", "-y", "-i", silent]
     if spec.get("audio"):
-        cmd += ["-i", spec["audio"], "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest"]
+        cmd += ["-i", spec["audio"], "-c:v", "copy", "-af", "apad", "-c:a", "aac", "-b:a", "192k", "-shortest"]
     else:
         cmd += ["-c:v", "copy"]
     subprocess.run(cmd + [out], check=True)
