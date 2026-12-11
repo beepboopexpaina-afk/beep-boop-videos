@@ -4,19 +4,20 @@ Series: short vertical AI-explainer videos (1080x1920, ~35-40 s) for @beep_boop_
 Calendar: `automation/calendar.json` (one entry per day; only `status: todo` days are produced automatically).
 Days 1-2 were made by Ram, Day 3 was scheduled by hand. Automation starts at Day 4 (Tue 15 Dec 2026).
 
-## Style (fixed; changed 12 Dec 2026 on Ram's request: ALL videos use the hand-drawn whiteboard style, no robot)
+## Style (fixed; 12 Dec 2026 on Ram's request: ALL new videos use the hand-drawn whiteboard style, WITH the robot mascot explaining)
 Ram's reference: `automation/reference/whiteboard-style-reference.mp4` ("Claude vs ChatGPT", 1080x1920). WATCH IT (extract stills with ffmpeg) before the first build of a session. Rules:
-- Dotted cream paper (#FBFAF6, faint grey dots every 40 px). No robot, no navy, no photos. Everything looks hand-sketched: wobbly black outlines (double stroke), grey diagonal-hatch fills, yellow (#F2B01C) marker-hatch banners with grey folded ribbon tails.
+- Dotted cream paper (#FBFAF6, faint grey dots every 40 px). No navy panels, no photos. Everything looks hand-sketched: wobbly black outlines (double stroke), grey diagonal-hatch fills, yellow (#F2B01C) marker-hatch banners with grey folded ribbon tails.
 - A tall virtual page that the camera scrolls down as new things are drawn; the last scene zooms out so the whole page is visible. Elements are drawn on (left-to-right wipe) in step with the voice; icons pop in.
 - Title banner first (CAPS, Kalam Bold), a short subtitle in Patrick Hand with one *keyword* in bold with a yellow marker underline. Then 4-5 simple visual beats (speech bubbles, icon boxes, cards with a yellow header ribbon and orange bullets, arrows), then a punchline line (e.g. "Pick by the JOB, not the hype.") and the end text "Simple AI Explainers / Follow for more AI, explained simply."
-- Bottom: a taped paper note (Patrick Hand, 2 lines max) shows the spoken sentence; it swaps for every sentence. Keep all drawing between screen y 120 and 1650 so the note never covers it.
+- THE ROBOT EXPLAINS every video: Ram's chibi white robot (round head, big blue-ringed eyes, orange antenna ball, orange chest dots), drawn sketchy in the same ink style, stands bottom-left on screen the whole time (built into the renderer; `"robot": true` is the default). It waves at the start and end, blinks, bobs, and its mouth moves with the voice-over loudness (taken from the audio automatically). Never remove it.
+- The taped paper note (Patrick Hand, auto-wrapped, max 2-3 lines of ~28 characters) sits to the right of the robot like its speech and shows the spoken sentence; it swaps for every sentence. Keep all page drawing between screen y 120 and 1480 so neither the robot nor the note covers it (the zoom-out at the end must also fit in that band).
 - Fonts live in `automation/fonts/` (Patrick Hand, Kalam). Renderer: `automation/whiteboard/render_whiteboard.py` (read its docstring; `example_spec.json` is a working sample). Build a `spec.json` per topic: elements (banner, text, bubble, card, icon, arrow, check, circle) with `at`/`dur` timings synced to the voice-over, a camera path, captions. Render 1080x1920, 30 fps, about 1 min per 10 s of video on 2 cores.
-- Test with `--stills t1,t2,...` first and LOOK at the PNGs (Read them): no overlaps, nothing clipped or behind the caption note, spelling right; then render the full mp4 once. The old robot renderer (`example-day3/`) is kept only for Days 1-3 and must NOT be used for new videos.
+- Test with `--stills t1,t2,...` first and LOOK at the PNGs (Read them): no overlaps, nothing clipped or behind the caption note, spelling right; then render the full mp4 once. The old navy-style renderer (`example-day3/`) is kept only for Days 1-3 and must NOT be used for new videos.
 - Script: ~95 words, 35-40 s spoken. Hook in the first sentence, 5-6 simple ideas, plain words. Tone: "AI is just math wired like a brain. Here's how. ..."
 
 ## Voice
 ElevenLabs `creative_generate_speech`, model `eleven_v4`, voice "Jessica" voice_id `cgSgspJ2msm6clMCkdW9`. Generate the main script, then a short separate clip "Follow for more AI, explained simply." and splice it after the main audio with a 0.25 s gap (see Day 3: ffmpeg atrim + adelay + amix/concat). Download audio from the elevenlabsusercontent.com URL in the result.
-Timing: find pauses with `ffmpeg silencedetect` (or the ElevenLabs timestamps) to get the start/end of each spoken sentence; use them for the caption notes (`captions`) and for each element's `at` (draw an element as its sentence starts). No mouth animation any more.
+Timing (also drives when the robot talks): find pauses with `ffmpeg silencedetect` (or the ElevenLabs timestamps) to get the start/end of each spoken sentence; use them for the caption notes (`captions`) and for each element's `at` (draw an element as its sentence starts). The robot's mouth is animated automatically from the audio.
 
 ## Build steps (video)
 1. Write script; generate audio; assemble final_vo.mp3.

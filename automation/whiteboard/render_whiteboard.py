@@ -346,6 +346,85 @@ BUILD = {"banner": b_banner, "text": b_text, "bubble": b_bubble, "card": b_card,
          "arrow": b_arrow, "check": b_check, "circle": b_circle}
 
 
+
+# ------------------------------------------------------------------ the robot host
+EYE_R = (78, 108, 192); IRIS = (20, 26, 78)
+RB_W, RB_H = 300, 440          # robot sprite size (local px); drawn at screen bottom-left
+
+
+def ell_pts(cx, cy, rx, ry, n=36, a0=0.0, a1=2 * math.pi):
+    return [(cx + rx * math.cos(a0 + (a1 - a0) * k / n), cy + ry * math.sin(a0 + (a1 - a0) * k / n)) for k in range(n + 1)]
+
+
+def fill_ell(s, cx, cy, rx, ry, fill):
+    s.d.polygon([s.P(*p) for p in ell_pts(cx, cy, rx, ry)], fill=fill + (255,))
+
+
+def robot_sprite(t, amp, wave):
+    """Sketchy version of Ram's chibi robot: white head, blue-ringed eyes, orange antenna + chest dots."""
+    s = Sprite(0, 0, RB_W, RB_H)
+    bob = 4 * math.sin(t * 2.2)
+    cx = 150
+    hy = 170 + bob          # head centre
+    by = 300 + bob          # body centre
+    # feet
+    for fx in (cx - 38, cx + 38):
+        fill_ell(s, fx, 418, 34, 20, (250, 251, 255)); s.line(ell_pts(fx, 418, 34, 20, 20), 4, INK, .8, 1)
+    # arms
+    s.line([(cx - 62, by - 30), (cx - 98, by + 40 + 3 * math.sin(t * 2.2))], 16, (250, 251, 255), .4, 1)
+    s.line([(cx - 62, by - 30), (cx - 98, by + 40 + 3 * math.sin(t * 2.2))], 4, INK, .8, 1)
+    if wave:
+        wv = math.sin(t * 9)
+        end = (cx + 108 + 14 * wv, by - 100 - 8 * abs(wv))
+    else:
+        end = (cx + 98, by + 40)
+    s.line([(cx + 62, by - 30), end], 16, (250, 251, 255), .4, 1)
+    s.line([(cx + 62, by - 30), end], 4, INK, .8, 1)
+    # body
+    body = s.rrect_pts(cx - 68, by - 62, 136, 150, 46)
+    s.d.polygon([s.P(*p) for p in body], fill=(250, 251, 255, 255))
+    s.line(body, 5, INK, 1.4, 2)
+    fill_ell(s, cx - 34, by - 30, 6, 6, ORANGE)
+    fill_ell(s, cx + 24, by - 24, 15, 15, ORANGE); s.line(ell_pts(cx + 24, by - 24, 15, 15, 16), 3, INK, .5, 1)
+    fill_ell(s, cx + 24, by + 8, 5, 5, ORANGE)
+    # antenna
+    wig = 3 * math.sin(t * 3.0)
+    s.line([(cx, hy - 88), (cx + wig, hy - 125)], 9, INK, .4, 1)
+    s.line([(cx, hy - 88), (cx + wig, hy - 125)], 5, ORANGE, .4, 1)
+    fill_ell(s, cx + wig, hy - 138, 17, 17, ORANGE); s.line(ell_pts(cx + wig, hy - 138, 17, 17, 18), 4, INK, .6, 1)
+    # head
+    fill_ell(s, cx, hy, 108, 92, (250, 251, 255))
+    s.hatch_poly(ell_pts(cx + 60, hy + 20, 52, 66, 24), (250, 251, 255), (226, 229, 240), 9, -35, 2)
+    s.line(ell_pts(cx, hy, 108, 92, 40), 5, INK, 1.6, 2)
+    # eyes (blink every ~3.6 s)
+    b = 0.12 if (t % 3.6) < 0.12 else 1.0
+    for ex, ey in ((cx - 50, hy + 6), (cx + 46, hy + 3)):
+        fill_ell(s, ex, ey, 27, 27 * b, EYE_R); s.line(ell_pts(ex, ey, 27, 27 * b, 20), 3, (30, 40, 110), .5, 1)
+        fill_ell(s, ex, ey, 20, 20 * b, IRIS)
+        if b > .5:
+            fill_ell(s, ex + 9, ey - 11, 6, 6, (255, 255, 255)); fill_ell(s, ex - 7, ey + 8, 3, 3, (255, 255, 255))
+    mx, my = cx - 2, hy + 44
+    if amp < 0.1 and not wave:
+        s.line(ell_pts(mx, my - 8, 17, 12, 12, 0.45, 2.7), 4, IRIS, .3, 1)
+    else:
+        a = max(amp, 0.35 if wave else 0)
+        fill_ell(s, mx, my + 2, 9 + 5 * a, 3 + 9 * a, IRIS)
+    return s
+
+
+def load_envelope(audio, fps, n):
+    """Speech loudness per video frame, 0..1 (drives the robot's mouth)."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", audio, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+                         capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+    hop = 16000 // fps
+    m = len(x) // hop
+    rms = np.sqrt((x[:m * hop].reshape(m, hop) ** 2).mean(1)) if m else np.zeros(1)
+    env = np.clip(rms / (np.percentile(rms, 95) + 1e-6), 0, 1)
+    env = np.convolve(env, [.25, .5, .25], mode="same")
+    return np.pad(env, (0, max(0, n - len(env))))
+
+
 # ------------------------------------------------------------------- page / frames
 PADX, PADY = 700, 1100   # extra dotted paper around the page so zoom-out never shows an edge
 
@@ -389,21 +468,28 @@ def wipe_mask(h, w, p):
     return np.clip((front - xs) * 18, 0, 1)
 
 
-def caption_note(frame, text, t_in):
-    lines = text.split("\n")
-    size = 46
+def caption_note(frame, text, t_in, robot=True):
+    size = 42
+    maxw = 640 if robot else 900
+    lines = []
+    for para in text.split("\n"):
+        lines += wrap(para, maxw, size)
     wmax = max(text_w(l, size, "hand") for l in lines)
-    bw, bh = int(wmax + 90), int(len(lines) * 56 + 40)
+    bw, bh = int(wmax + 80), int(len(lines) * 52 + 36)
     s = Sprite(0, 0, bw + 60, bh + 80)
     x0, y0 = 30, 40
     s.d.rectangle([(x0 + 6) * SS, (y0 + 8) * SS, (x0 + bw + 6) * SS, (y0 + bh + 8) * SS], fill=(225, 224, 221, 255))
     s.d.rectangle([x0 * SS, y0 * SS, (x0 + bw) * SS, (y0 + bh) * SS], fill=(252, 252, 249, 255))
     s.d.polygon([s.P(x0 + 6, y0 - 12), s.P(x0 + 86, y0 - 22), s.P(x0 + 90, y0 + 6), s.P(x0 + 10, y0 + 14)], fill=(214, 213, 211, 255))
     for i, l in enumerate(lines):
-        s.text(l, x0 + bw / 2, y0 + 20 + 28 + i * 56, size, "hand")
+        s.text(l, x0 + bw / 2, y0 + 18 + 26 + i * 52, size, "hand")
     arr = s.finish()
-    ox = int((W - arr.shape[1]) / 2)
-    oy = int(H - 60 - arr.shape[0] + 10)
+    if robot:   # sits to the right of the robot, vertically centred on its head
+        ox = int(330 + (720 - arr.shape[1]) / 2)
+        oy = int(H - 150 - arr.shape[0] / 2 - 60)
+    else:
+        ox = int((W - arr.shape[1]) / 2)
+        oy = int(H - 60 - arr.shape[0] + 10)
     blend(frame, (arr, ox, oy), alpha_scale=ease(t_in / 0.18))
 
 
@@ -430,6 +516,9 @@ def render(spec, out, fps=30, stills=None):
     static = page.copy()
     done = 0
     caps = spec.get("captions", [])
+    use_robot = spec.get("robot", True)
+    nfr = int(dur * 30) + 2
+    env = load_envelope(spec["audio"], 30, nfr) if (use_robot and spec.get("audio")) else None
 
     def frame_at(t):
         nonlocal static, done
@@ -452,9 +541,14 @@ def render(spec, out, fps=30, stills=None):
         M = np.float32([[z, 0, W / 2 - (W / 2 + PADX) * z], [0, z, H / 2 - cy * z]])
         fr = cv2.warpAffine(canvas, M, (W, H), flags=cv2.INTER_AREA if z < 1 else cv2.INTER_LINEAR,
                             borderMode=cv2.BORDER_REPLICATE)
+        if use_robot:
+            a = float(env[min(int(t * 30), len(env) - 1)]) if env is not None else 0.5 * (math.sin(t * 11) > 0)
+            wave = t < 1.8 or t > dur - 2.2
+            rs = robot_sprite(t, a, wave)
+            blend(fr, (rs.finish(), 20, H - RB_H - 10))
         for c in caps:
             if c["t0"] <= t < c["t1"]:
-                caption_note(fr, c["text"], t - c["t0"])
+                caption_note(fr, c["text"], t - c["t0"], use_robot)
                 break
         return fr
 
