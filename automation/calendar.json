@@ -1,0 +1,182 @@
+[
+ {
+  "day": 1,
+  "date": "2026-12-12",
+  "topic": "What is a token?",
+  "status": "made_by_user"
+ },
+ {
+  "day": 2,
+  "date": "2026-12-13",
+  "topic": "What is a context window?",
+  "status": "made_by_user"
+ },
+ {
+  "day": 3,
+  "date": "2026-12-14",
+  "topic": "What is a neural network?",
+  "status": "scheduled_manually"
+ },
+ {
+  "day": 4,
+  "date": "2026-12-15",
+  "topic": "How does AI learn?",
+  "status": "todo"
+ },
+ {
+  "day": 5,
+  "date": "2026-12-16",
+  "topic": "What is RAG?",
+  "status": "todo"
+ },
+ {
+  "day": 6,
+  "date": "2026-12-17",
+  "topic": "What is temperature in AI?",
+  "status": "todo"
+ },
+ {
+  "day": 7,
+  "date": "2026-12-18",
+  "topic": "Does AI really think?",
+  "status": "todo"
+ },
+ {
+  "day": 8,
+  "date": "2026-12-19",
+  "topic": "What is fine-tuning?",
+  "status": "todo"
+ },
+ {
+  "day": 9,
+  "date": "2026-12-20",
+  "topic": "What are embeddings?",
+  "status": "todo"
+ },
+ {
+  "day": 10,
+  "date": "2026-12-21",
+  "topic": "What is a transformer?",
+  "status": "todo"
+ },
+ {
+  "day": 11,
+  "date": "2026-12-22",
+  "topic": "What is MCP?",
+  "status": "todo"
+ },
+ {
+  "day": 12,
+  "date": "2026-12-23",
+  "topic": "Prompts vs context",
+  "status": "todo"
+ },
+ {
+  "day": 13,
+  "date": "2026-12-24",
+  "topic": "What is multimodal AI?",
+  "status": "todo"
+ },
+ {
+  "day": 14,
+  "date": "2026-12-25",
+  "topic": "5 AI myths busted",
+  "status": "todo"
+ },
+ {
+  "day": 15,
+  "date": "2026-12-26",
+  "topic": "What is a system prompt?",
+  "status": "todo"
+ },
+ {
+  "day": 16,
+  "date": "2026-12-27",
+  "topic": "10 AI terms to know",
+  "status": "todo"
+ },
+ {
+  "day": 17,
+  "date": "2026-12-28",
+  "topic": "What is a diffusion model?",
+  "status": "todo"
+ },
+ {
+  "day": 18,
+  "date": "2026-12-29",
+  "topic": "What do parameters mean?",
+  "status": "todo"
+ },
+ {
+  "day": 19,
+  "date": "2026-12-30",
+  "topic": "What is AI bias?",
+  "status": "todo"
+ },
+ {
+  "day": 20,
+  "date": "2026-12-31",
+  "topic": "3 ways to use AI next year",
+  "status": "todo"
+ },
+ {
+  "day": 21,
+  "date": "2027-01-01",
+  "topic": "Fix your prompt in 30 seconds",
+  "status": "todo"
+ },
+ {
+  "day": 22,
+  "date": "2027-01-02",
+  "topic": "What is RLHF?",
+  "status": "todo"
+ },
+ {
+  "day": 23,
+  "date": "2027-01-03",
+  "topic": "Why does AI need GPUs?",
+  "status": "todo"
+ },
+ {
+  "day": 24,
+  "date": "2027-01-04",
+  "topic": "What is a vector database?",
+  "status": "todo"
+ },
+ {
+  "day": 25,
+  "date": "2027-01-05",
+  "topic": "What are reasoning models?",
+  "status": "todo"
+ },
+ {
+  "day": 26,
+  "date": "2027-01-06",
+  "topic": "What are AI guardrails?",
+  "status": "todo"
+ },
+ {
+  "day": 27,
+  "date": "2027-01-07",
+  "topic": "What are small language models?",
+  "status": "todo"
+ },
+ {
+  "day": 28,
+  "date": "2027-01-08",
+  "topic": "How to spot a deepfake",
+  "status": "todo"
+ },
+ {
+  "day": 29,
+  "date": "2027-01-09",
+  "topic": "What is AGI?",
+  "status": "todo"
+ },
+ {
+  "day": 30,
+  "date": "2027-01-10",
+  "topic": "Month recap and your questions",
+  "status": "todo"
+ }
+]
