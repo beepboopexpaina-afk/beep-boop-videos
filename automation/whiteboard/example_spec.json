@@ -1,0 +1,230 @@
+{
+ "duration": 14,
+ "canvas_h": 2600,
+ "elements": [
+  {
+   "t": "banner",
+   "at": 0.3,
+   "dur": 0.9,
+   "text": "HOW AI LEARNS",
+   "x": 540,
+   "y": 200
+  },
+  {
+   "t": "text",
+   "at": 1.3,
+   "dur": 0.8,
+   "text": "it practices, like *YOU* do",
+   "x": 540,
+   "y": 395,
+   "size": 54
+  },
+  {
+   "t": "text",
+   "at": 2.4,
+   "dur": 0.8,
+   "text": "AI learns from examples",
+   "x": 540,
+   "y": 560,
+   "size": 50
+  },
+  {
+   "t": "bubble",
+   "at": 3.2,
+   "dur": 0.8,
+   "x": 270,
+   "y": 760,
+   "w": 420,
+   "h": 220,
+   "tail": "left",
+   "lines": [
+    0.85,
+    0.7,
+    0.4
+   ]
+  },
+  {
+   "t": "text",
+   "at": 3.9,
+   "dur": 0.5,
+   "text": "vs",
+   "x": 540,
+   "y": 780,
+   "size": 56,
+   "font": "bold"
+  },
+  {
+   "t": "bubble",
+   "at": 4.0,
+   "dur": 0.8,
+   "x": 810,
+   "y": 760,
+   "w": 420,
+   "h": 220,
+   "tail": "right",
+   "avatar": true
+  },
+  {
+   "t": "text",
+   "at": 4.8,
+   "dur": 0.6,
+   "text": "Guess",
+   "x": 270,
+   "y": 1010,
+   "size": 66,
+   "font": "bold"
+  },
+  {
+   "t": "text",
+   "at": 5.0,
+   "dur": 0.6,
+   "text": "made by a guess",
+   "x": 270,
+   "y": 1085,
+   "size": 40
+  },
+  {
+   "t": "text",
+   "at": 5.2,
+   "dur": 0.6,
+   "text": "Check",
+   "x": 810,
+   "y": 1010,
+   "size": 66,
+   "font": "bold"
+  },
+  {
+   "t": "text",
+   "at": 5.4,
+   "dur": 0.6,
+   "text": "made by a score",
+   "x": 810,
+   "y": 1085,
+   "size": 40
+  },
+  {
+   "t": "banner",
+   "at": 7,
+   "dur": 0.8,
+   "text": "BOTH CAN",
+   "x": 540,
+   "y": 1300,
+   "w": 420,
+   "h": 100,
+   "size": 56
+  },
+  {
+   "t": "icon",
+   "at": 7.8,
+   "dur": 0.5,
+   "reveal": "pop",
+   "kind": "pencil",
+   "label": "write",
+   "x": 230,
+   "y": 1500
+  },
+  {
+   "t": "icon",
+   "at": 8.1,
+   "dur": 0.5,
+   "reveal": "pop",
+   "kind": "code",
+   "label": "code",
+   "x": 540,
+   "y": 1500
+  },
+  {
+   "t": "icon",
+   "at": 8.4,
+   "dur": 0.5,
+   "reveal": "pop",
+   "kind": "lines",
+   "label": "summarize",
+   "x": 850,
+   "y": 1500
+  },
+  {
+   "t": "card",
+   "at": 9,
+   "dur": 0.9,
+   "x": 290,
+   "y": 1950,
+   "w": 480,
+   "h": 330,
+   "header": "Claude",
+   "bullets": [
+    "long, careful writing",
+    "reads big documents"
+   ],
+   "icon": "doc"
+  },
+  {
+   "t": "card",
+   "at": 9.4,
+   "dur": 0.9,
+   "x": 800,
+   "y": 1950,
+   "w": 480,
+   "h": 330,
+   "header": "ChatGPT",
+   "bullets": [
+    "a wide toolbox",
+    "images, voice, apps"
+   ],
+   "icon": "image"
+  },
+  {
+   "t": "text",
+   "at": 11,
+   "dur": 0.8,
+   "text": "try both on *your own task*\nkeep the one that fits",
+   "x": 540,
+   "y": 2300,
+   "size": 52
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "y": 960
+  },
+  {
+   "t": 6.5,
+   "y": 960
+  },
+  {
+   "t": 8,
+   "y": 1450
+  },
+  {
+   "t": 10,
+   "y": 1800
+  },
+  {
+   "t": 11.5,
+   "y": 1800
+  },
+  {
+   "t": 13,
+   "y": 1330,
+   "zoom": 0.62
+  }
+ ],
+ "captions": [
+  {
+   "t0": 0.2,
+   "t1": 4,
+   "text": "AI learns from examples.\nThen it practices, like you."
+  },
+  {
+   "t0": 4,
+   "t1": 8,
+   "text": "It guesses, checks the score,\nand tries again."
+  },
+  {
+   "t0": 8,
+   "t1": 14,
+   "text": "Try both on your own task.\nKeep the one that fits."
+  }
+ ]
+}

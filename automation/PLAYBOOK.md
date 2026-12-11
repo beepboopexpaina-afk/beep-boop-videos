@@ -4,29 +4,31 @@ Series: short vertical AI-explainer videos (1080x1920, ~35-40 s) for @beep_boop_
 Calendar: `automation/calendar.json` (one entry per day; only `status: todo` days are produced automatically).
 Days 1-2 were made by Ram, Day 3 was scheduled by hand. Automation starts at Day 4 (Tue 15 Dec 2026).
 
-## Style (fixed, from Ram's two reference videos; do not change unless Ram says so)
-- Dark navy background with faint rings and sparkles; chibi white robot (big head, blue-ringed eyes, tapered orange antenna, orange chest dots) whose mouth moves with the audio.
-- Navy card panels with small-caps labels and pastel chips; title at the start; bold Poppins captions in a dark pill, revealed word by word, key words in orange.
-- Outro: "Simple AI Explainers" end card; last spoken line "Follow for more AI, explained simply."
-- Reference implementation: `automation/example-day3/render_day3.py` (Day 3). Copy it and rewrite the scenes (`sc_*`, `SCENES`, `CHUNKS`) for the new topic. Keep robot(), card(), chip(), pill(), captions, background, sparkles and the outro. Render 1080x1920, 30 fps, 2x supersampling.
-- Script: ~95 words, 35-40 s spoken. Hook in the first sentence, 5-6 simple ideas, plain words, no jargon without explanation. Same tone as Day 3: "AI is just math wired like a brain. Here's how. ..."
+## Style (fixed; changed 12 Dec 2026 on Ram's request: ALL videos use the hand-drawn whiteboard style, no robot)
+Ram's reference: `automation/reference/whiteboard-style-reference.mp4` ("Claude vs ChatGPT", 1080x1920). WATCH IT (extract stills with ffmpeg) before the first build of a session. Rules:
+- Dotted cream paper (#FBFAF6, faint grey dots every 40 px). No robot, no navy, no photos. Everything looks hand-sketched: wobbly black outlines (double stroke), grey diagonal-hatch fills, yellow (#F2B01C) marker-hatch banners with grey folded ribbon tails.
+- A tall virtual page that the camera scrolls down as new things are drawn; the last scene zooms out so the whole page is visible. Elements are drawn on (left-to-right wipe) in step with the voice; icons pop in.
+- Title banner first (CAPS, Kalam Bold), a short subtitle in Patrick Hand with one *keyword* in bold with a yellow marker underline. Then 4-5 simple visual beats (speech bubbles, icon boxes, cards with a yellow header ribbon and orange bullets, arrows), then a punchline line (e.g. "Pick by the JOB, not the hype.") and the end text "Simple AI Explainers / Follow for more AI, explained simply."
+- Bottom: a taped paper note (Patrick Hand, 2 lines max) shows the spoken sentence; it swaps for every sentence. Keep all drawing between screen y 120 and 1650 so the note never covers it.
+- Fonts live in `automation/fonts/` (Patrick Hand, Kalam). Renderer: `automation/whiteboard/render_whiteboard.py` (read its docstring; `example_spec.json` is a working sample). Build a `spec.json` per topic: elements (banner, text, bubble, card, icon, arrow, check, circle) with `at`/`dur` timings synced to the voice-over, a camera path, captions. Render 1080x1920, 30 fps, about 1 min per 10 s of video on 2 cores.
+- Test with `--stills t1,t2,...` first and LOOK at the PNGs (Read them): no overlaps, nothing clipped or behind the caption note, spelling right; then render the full mp4 once. The old robot renderer (`example-day3/`) is kept only for Days 1-3 and must NOT be used for new videos.
+- Script: ~95 words, 35-40 s spoken. Hook in the first sentence, 5-6 simple ideas, plain words. Tone: "AI is just math wired like a brain. Here's how. ..."
 
 ## Voice
 ElevenLabs `creative_generate_speech`, model `eleven_v4`, voice "Jessica" voice_id `cgSgspJ2msm6clMCkdW9`. Generate the main script, then a short separate clip "Follow for more AI, explained simply." and splice it after the main audio with a 0.25 s gap (see Day 3: ffmpeg atrim + adelay + amix/concat). Download audio from the elevenlabsusercontent.com URL in the result.
-Caption timing: find pauses with `ffmpeg silencedetect`, split words proportionally by length inside each pause-delimited segment.
-Mouth animation: RMS envelope of the final audio.
+Timing: find pauses with `ffmpeg silencedetect` (or the ElevenLabs timestamps) to get the start/end of each spoken sentence; use them for the caption notes (`captions`) and for each element's `at` (draw an element as its sentence starts). No mouth animation any more.
 
 ## Build steps (video)
 1. Write script; generate audio; assemble final_vo.mp3.
-2. Copy render_day3.py, rewrite scenes/captions/timings, set AUDIO and DUR.
-3. Render stills at several times and LOOK at them (Read the png): no text overlap, nothing clipped, robot not covered, captions inside the pill, topic title spelled correctly.
-4. Render in two halves in parallel to mp4, concat, mux AAC audio. Check duration with ffprobe.
-5. QA contact sheet of ~8 frames across the video before publishing.
+2. Write spec.json for the whiteboard renderer (see Style), set `audio` to final_vo.mp3 and `duration` to audio length + 0.6 s.
+3. `python3 automation/whiteboard/render_whiteboard.py spec.json stills.mp4 --stills ...` at ~8 times across the video and LOOK at them (Read the png): no overlap, nothing clipped or hidden by the caption note, spelling right. Fix and repeat.
+4. Render the full video: `python3 automation/whiteboard/render_whiteboard.py spec.json "<Title> Explained.mp4"` (muxes the AAC audio). Check duration with ffprobe.
+5. QA contact sheet of ~8 frames across the final mp4 before publishing.
 
 ## Thumbnail
-Higgsfield `generate_image` (model auto, 9:16). Prompt in the Day 3 style: glossy 3D cute white ceramic robot with big blue eyes, orange ear cups, glowing orange antenna ball, dark navy background with orange bokeh, huge bold title text at the top (white first line, orange second line), topic-relevant pose. Check the title spelling in the result. The sandbox cannot download Higgsfield images, so use the Higgsfield result's public image URL directly as `thumbnail_url` in the manifest (Windsor fetches it).
+Thumbnails are UNCHANGED (Ram only changed the video style). Higgsfield `generate_image` (model auto, 9:16). Prompt in the Day 3 style: glossy 3D cute white ceramic robot with big blue eyes, orange ear cups, glowing orange antenna ball, dark navy background with orange bokeh, huge bold title text at the top (white first line, orange second line), topic-relevant pose. Check the title spelling in the result. The sandbox cannot download Higgsfield images, so use the Higgsfield result's public image URL directly as `thumbnail_url` in the manifest (Windsor fetches it).
 
-## Carousel
+## Carousel (unchanged)
 `python3 carousel-tool/make_carousel.py spec.json carousel-<slug>` (see carousel-tool/README.md; Day 3 spec: cover "What is a / Neural Network?", 4 content slides, closing). Needs the base images in `carousel-chips/`. Put the 6 jpgs in `carousel-<slug>/` and look at them before publishing.
 
 ## Files to commit (git push to main of beepboopexpaina-afk/beep-boop-videos)
