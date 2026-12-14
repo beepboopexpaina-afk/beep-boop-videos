@@ -26,156 +26,236 @@
  {
   "day": 5,
   "date": "2026-12-16",
-  "topic": "What is RAG?",
-  "status": "todo"
+  "topic": "Why can't AI count letters?",
+  "status": "todo",
+  "hook": "AI can write essays but fails at counting letters.",
+  "comment_question": "How many R's in strawberry? Comment your answer."
  },
  {
   "day": 6,
   "date": "2026-12-17",
-  "topic": "What is temperature in AI?",
-  "status": "todo"
+  "topic": "What happens when you delete a file?",
+  "status": "todo",
+  "hook": "Deleted files aren't gone. They're just forgotten.",
+  "comment_question": "Ever recovered a deleted file? Yes or no?"
  },
  {
   "day": 7,
   "date": "2026-12-18",
-  "topic": "Does AI really think?",
-  "status": "todo"
+  "topic": "How does Face ID work in the dark?",
+  "status": "todo",
+  "hook": "Your phone is shining invisible dots on your face right now.",
+  "comment_question": "Face ID or fingerprint: which do you use?"
  },
  {
   "day": 8,
   "date": "2026-12-19",
-  "topic": "What is fine-tuning?",
-  "status": "todo"
+  "topic": "How does a touchscreen know where your finger is?",
+  "status": "todo",
+  "hook": "Your screen works because you're a conductor.",
+  "comment_question": "Do gloves work on your phone? Yes or no?"
  },
  {
   "day": 9,
   "date": "2026-12-20",
-  "topic": "What are embeddings?",
-  "status": "todo"
+  "topic": "How does Google Maps know about traffic?",
+  "status": "todo",
+  "hook": "Google knows about the jam because of everyone in it.",
+  "comment_question": "Maps or Waze?"
  },
  {
   "day": 10,
   "date": "2026-12-21",
-  "topic": "What is a transformer?",
-  "status": "todo"
+  "topic": "How does a QR code work?",
+  "status": "todo",
+  "hook": "Those squares hold more than a web link.",
+  "comment_question": "Ever scanned a QR code that failed? Yes or no?"
  },
  {
   "day": 11,
   "date": "2026-12-22",
-  "topic": "What is MCP?",
-  "status": "todo"
+  "topic": "How does autocorrect know what you meant?",
+  "status": "todo",
+  "hook": "Your keyboard is a tiny AI guessing your next word.",
+  "comment_question": "Autocorrect on or off?"
  },
  {
   "day": 12,
   "date": "2026-12-23",
-  "topic": "Prompts vs context",
-  "status": "todo"
+  "topic": "How does Wi-Fi work without wires?",
+  "status": "todo",
+  "hook": "Your Wi-Fi is just invisible radio.",
+  "comment_question": "Guess how many devices are on your Wi-Fi right now."
  },
  {
   "day": 13,
   "date": "2026-12-24",
-  "topic": "What is multimodal AI?",
-  "status": "todo"
+  "topic": "How does AI turn your voice into text?",
+  "status": "todo",
+  "hook": "AI doesn't hear words. It sees sound shapes.",
+  "comment_question": "Do you use voice typing? Yes or no?"
  },
  {
   "day": 14,
   "date": "2026-12-25",
-  "topic": "5 AI myths busted",
-  "status": "todo"
+  "topic": "Why does your phone get hot when you use AI?",
+  "status": "todo",
+  "hook": "Every AI answer costs real electricity.",
+  "comment_question": "Is your phone warm right now? Yes or no?"
  },
  {
   "day": 15,
   "date": "2026-12-26",
-  "topic": "What is a system prompt?",
+  "topic": "What is RAG?",
   "status": "todo"
  },
  {
   "day": 16,
   "date": "2026-12-27",
-  "topic": "10 AI terms to know",
+  "topic": "What is temperature in AI?",
   "status": "todo"
  },
  {
   "day": 17,
   "date": "2026-12-28",
-  "topic": "What is a diffusion model?",
+  "topic": "Does AI really think?",
   "status": "todo"
  },
  {
   "day": 18,
   "date": "2026-12-29",
-  "topic": "What do parameters mean?",
+  "topic": "What is fine-tuning?",
   "status": "todo"
  },
  {
   "day": 19,
   "date": "2026-12-30",
-  "topic": "What is AI bias?",
+  "topic": "What are embeddings?",
   "status": "todo"
  },
  {
   "day": 20,
   "date": "2026-12-31",
-  "topic": "3 ways to use AI next year",
+  "topic": "What is a transformer?",
   "status": "todo"
  },
  {
   "day": 21,
   "date": "2027-01-01",
-  "topic": "Fix your prompt in 30 seconds",
+  "topic": "What is MCP?",
   "status": "todo"
  },
  {
   "day": 22,
   "date": "2027-01-02",
-  "topic": "What is RLHF?",
+  "topic": "Prompts vs context",
   "status": "todo"
  },
  {
   "day": 23,
   "date": "2027-01-03",
-  "topic": "Why does AI need GPUs?",
+  "topic": "What is multimodal AI?",
   "status": "todo"
  },
  {
   "day": 24,
   "date": "2027-01-04",
-  "topic": "What is a vector database?",
+  "topic": "5 AI myths busted",
   "status": "todo"
  },
  {
   "day": 25,
   "date": "2027-01-05",
-  "topic": "What are reasoning models?",
+  "topic": "What is a system prompt?",
   "status": "todo"
  },
  {
   "day": 26,
   "date": "2027-01-06",
-  "topic": "What are AI guardrails?",
+  "topic": "10 AI terms to know",
   "status": "todo"
  },
  {
   "day": 27,
   "date": "2027-01-07",
-  "topic": "What are small language models?",
+  "topic": "What is a diffusion model?",
   "status": "todo"
  },
  {
   "day": 28,
   "date": "2027-01-08",
-  "topic": "How to spot a deepfake",
+  "topic": "What do parameters mean?",
   "status": "todo"
  },
  {
   "day": 29,
   "date": "2027-01-09",
-  "topic": "What is AGI?",
+  "topic": "What is AI bias?",
   "status": "todo"
  },
  {
   "day": 30,
   "date": "2027-01-10",
+  "topic": "3 ways to use AI next year",
+  "status": "todo"
+ },
+ {
+  "day": 31,
+  "date": "2027-01-11",
+  "topic": "Fix your prompt in 30 seconds",
+  "status": "todo"
+ },
+ {
+  "day": 32,
+  "date": "2027-01-12",
+  "topic": "What is RLHF?",
+  "status": "todo"
+ },
+ {
+  "day": 33,
+  "date": "2027-01-13",
+  "topic": "Why does AI need GPUs?",
+  "status": "todo"
+ },
+ {
+  "day": 34,
+  "date": "2027-01-14",
+  "topic": "What is a vector database?",
+  "status": "todo"
+ },
+ {
+  "day": 35,
+  "date": "2027-01-15",
+  "topic": "What are reasoning models?",
+  "status": "todo"
+ },
+ {
+  "day": 36,
+  "date": "2027-01-16",
+  "topic": "What are AI guardrails?",
+  "status": "todo"
+ },
+ {
+  "day": 37,
+  "date": "2027-01-17",
+  "topic": "What are small language models?",
+  "status": "todo"
+ },
+ {
+  "day": 38,
+  "date": "2027-01-18",
+  "topic": "How to spot a deepfake",
+  "status": "todo"
+ },
+ {
+  "day": 39,
+  "date": "2027-01-19",
+  "topic": "What is AGI?",
+  "status": "todo"
+ },
+ {
+  "day": 40,
+  "date": "2027-01-20",
   "topic": "Month recap and your questions",
   "status": "todo"
  }

@@ -52,3 +52,14 @@ After pushing, set that day's `status` to `produced` in `automation/calendar.jso
 - 6:30 PM IST on the video date: Instagram Reel (video, cover = thumbnail, share to feed).
 - 6:30 PM IST the day after the video date: Instagram carousel.
 Windsor accounts: YouTube "177059", Instagram "17841456356488258". YouTube allows one upload per day.
+
+## Calendar fields and posting rules (added 14 Dec 2026, from Ram's analytics review)
+Some calendar entries carry two extra fields. When an entry has them, use them:
+- `hook`: the FIRST spoken sentence of the script, word for word, and the first thing shown on screen. Viewers skip Reels in the first 3 seconds, so open with it.
+- `comment_question`: end the Instagram reel_caption and the carousel_caption with this question, and use it as the pinned-comment question. Keep it short and answerable in a word or two.
+Other rules for every manifest:
+- YouTube title: a specific question or surprising claim, based on `topic`. Do not use the "Explained in 25 Seconds" template.
+- Instagram hashtags: 3-5 relevant ones (for example #ai #aiexplained #howitworks plus one topic tag). Never #shorts on Instagram.
+- Some topics are everyday tech rather than AI itself (Face ID, QR codes, Wi-Fi). Keep the series tone, and tie the idea back to AI only where it is honest.
+- Facts: keep claims general and well established. Do not invent figures. If unsure of a number, leave it out.
+- Carousel: end the last content slide's body or the caption with "Save this for later."
