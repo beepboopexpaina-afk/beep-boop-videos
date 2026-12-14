@@ -1,0 +1,31 @@
+{
+ "day": 4,
+ "date": "2026-12-15",
+ "topic": "How does AI learn?",
+ "video_url": "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/How%20Does%20AI%20Learn%20Explained.mp4",
+ "thumbnail_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NBsCtv3ci4ImynYlzLb3jB6DB8/hf_20261214_055903_57bf378d-305e-4fe1-b412-6615633d6794.png",
+ "youtube": {
+  "title": "How Does AI Actually Learn? (Explained Simply)",
+  "description": "How does AI learn? It practices, just like you do! It sees millions of examples, makes a guess, checks the answer, adjusts a tiny bit, and tries again, billions of times. AI doesn't memorize, it learns patterns.\n\nFollow for more AI, explained simply.\n\n#AI #MachineLearning #AIExplained #Shorts",
+  "tags": [
+   "AI",
+   "how AI learns",
+   "machine learning",
+   "AI explained",
+   "artificial intelligence",
+   "training AI",
+   "AI for beginners",
+   "Shorts"
+  ]
+ },
+ "reel_caption": "How does AI learn? It practices, just like you do! 🤖 Guess, check, adjust, repeat, billions of times. Follow for more simple AI explainers!\n#ai #machinelearning #aiexplained #artificialintelligence #learnai",
+ "carousel_urls": [
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-learn/learn_1.jpg",
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-learn/learn_2.jpg",
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-learn/learn_3.jpg",
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-learn/learn_4.jpg",
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-learn/learn_5.jpg",
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-learn/learn_6.jpg"
+ ],
+ "carousel_caption": "How does AI learn? 🤖 It practices like you do: sees examples, makes a guess, checks the score, adjusts, and repeats billions of times. Not memorizing, learning patterns. Follow for more simple AI explainers 🤖\n#ai #machinelearning #aiexplained #artificialintelligence #learnai"
+}
