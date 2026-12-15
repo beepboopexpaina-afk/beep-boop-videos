@@ -1,0 +1,31 @@
+{
+ "day": 5,
+ "date": "2026-12-16",
+ "topic": "How does a QR code work?",
+ "video_url": "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/QR%20Code%20Explained.mp4",
+ "thumbnail_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NBsCtv3ci4ImynYlzLb3jB6DB8/hf_20261215_045103_0aa4fc62-503f-493f-a6d2-ffaf11904727.png",
+ "youtube": {
+  "title": "How Does a QR Code Actually Work?",
+  "description": "Those squares hold more than a web link. A QR code is a tiny picture made of black and white squares. Your camera spots the three big corner squares to know which way is up, then reads the grid as ones and zeros that spell out text, like a web address or a Wi-Fi password. Extra backup data even fills in the gaps if part of the code is scratched.\n\nFollow for more AI, explained simply.\n\n#QRCode #HowItWorks #AIExplained #Shorts",
+  "tags": [
+   "QR code",
+   "how QR codes work",
+   "how does a QR code work",
+   "QR code explained",
+   "tech explained",
+   "AI explained",
+   "how it works",
+   "Shorts"
+  ]
+ },
+ "reel_caption": "Those squares hold more than a web link. 🤖 A QR code is a tiny picture your phone knows how to read: three corner squares, a grid of ones and zeros, and backup data for scratches. Follow for more simple AI explainers!\n#ai #aiexplained #howitworks #qrcode\nEver scanned a QR code that failed? Yes or no?",
+ "carousel_urls": [
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-qr/qr_1.jpg",
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-qr/qr_2.jpg",
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-qr/qr_3.jpg",
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-qr/qr_4.jpg",
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-qr/qr_5.jpg",
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-qr/qr_6.jpg"
+ ],
+ "carousel_caption": "How does a QR code work? 🤖 It's a tiny picture of black and white squares. Three corners show which way is up, the grid is read as ones and zeros, and backup data fills in gaps if it's scratched. Save this for later. Follow for more simple AI explainers 🤖\n#ai #aiexplained #howitworks #qrcode\nEver scanned a QR code that failed? Yes or no?"
+}
