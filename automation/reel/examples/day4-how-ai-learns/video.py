@@ -182,7 +182,7 @@ sent = [
     (23.66, 26.15, "Practice makes perfect, even for robots!", ["practice", "perfect", "robots"]),
 ]
 CONFIG = dict(
-    audio=os.path.join(os.path.dirname(os.path.abspath(__file__)), "voice.wav")  # final voice-over incl. the voiced outro line, voice_end=29.62, dur=30.4,
+    audio=os.path.join(os.path.dirname(os.path.abspath(__file__)), "voice.wav"), voice_end=29.62, dur=30.4,
     sentences=sent,
     starts=[0.0, 4.33, 7.04, 8.80, 12.38, 15.96, 19.98, 23.63, 26.50],
     scenes=[

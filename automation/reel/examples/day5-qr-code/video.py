@@ -158,7 +158,7 @@ sent = [
     (26.35, 30.86, "So a QR code isn't magic. It's a picture your phone knows how to read.", ["magic", "picture", "read"]),
 ]
 CONFIG = dict(
-    audio=os.path.join(os.path.dirname(os.path.abspath(__file__)), "voice.wav")  # final voice-over incl. the voiced outro line, voice_end=34.35, dur=35.1, sentences=sent,
+    audio=os.path.join(os.path.dirname(os.path.abspath(__file__)), "voice.wav"), voice_end=34.35, dur=35.1, sentences=sent,
     starts=[0.0, 2.68, 7.81, 12.48, 16.69, 21.80, 26.32, 31.31],
     scenes=[
         dict(bg="orange", small="Those squares hold", big="more than a link", hero=hero0),

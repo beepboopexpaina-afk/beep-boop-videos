@@ -91,7 +91,7 @@ HEAD = [("Your Wi-Fi is just", "invisible radio"), ("Data becomes", "radio waves
         ("A tiny antenna", "catches them"), ("It works", "both ways"), ("Walls & distance", "weaken the signal"), ("How many devices", "are on your Wi-Fi?")]
 BGS = ["orange", "white", "blue", "white", "orange", "blue", "white"]
 LABELS = {1: [("internet", 230, HC[1] + 190, .3, True)], 3: [("antenna", 800, HC[1] - 295, .8, False)], 5: [("far room", 870, HC[1] + 254, 1.0, False)]}
-CONFIG = dict(audio=os.path.join(os.path.dirname(os.path.abspath(__file__)), "voice.wav")  # final voice-over incl. the voiced outro line, voice_end=28.45, dur=28.6, sentences=sent,
+CONFIG = dict(audio=os.path.join(os.path.dirname(os.path.abspath(__file__)), "voice.wav"), voice_end=28.45, dur=28.6, sentences=sent,
     starts=[0.0, 3.0, 6.22, 9.44, 13.92, 17.58, 22.36, 25.2],
     scenes=[dict(bg=BGS[k], small=HEAD[k][0], big=HEAD[k][1], hero=mk(k), labels=LABELS.get(k, [])) for k in range(7)],
     trans=["zoom", "ring", "pushx", "wipe", "zoom", "ring", "pushy"])
