@@ -43,9 +43,10 @@
   "day": 7,
   "date": "2026-12-18",
   "topic": "How does Wi-Fi work without wires?",
-  "status": "todo",
+  "status": "posted_manually",
   "hook": "Your Wi-Fi is just invisible radio.",
-  "comment_question": "Guess how many devices are on your Wi-Fi right now."
+  "comment_question": "Guess how many devices are on your Wi-Fi right now.",
+  "note": "Posted early on 2026-12-15 (YouTube by user, Instagram Reel by Claude). Do not produce or publish again."
  },
  {
   "day": 8,
