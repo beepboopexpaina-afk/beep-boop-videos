@@ -27,7 +27,7 @@
   "day": 5,
   "date": "2026-12-16",
   "topic": "How does a QR code work?",
-  "status": "todo",
+  "status": "produced",
   "hook": "Those squares hold more than a web link.",
   "comment_question": "Ever scanned a QR code that failed? Yes or no?"
  },
