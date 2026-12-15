@@ -1,19 +1,20 @@
 # Beep Boop daily production playbook
 
-Series: short vertical AI-explainer videos (1080x1920, ~35-40 s) for @beep_boop_explains / Ram's YouTube channel.
+Series: short vertical AI-explainer videos (1080x1920, ~30-40 s) for @beep_boop_explains / Ram's YouTube channel.
 Calendar: `automation/calendar.json` (one entry per day; only `status: todo` days are produced automatically).
 Days 1-2 were made by Ram, Day 3 was scheduled by hand. Automation starts at Day 4 (Tue 15 Dec 2026).
 
-## Style (fixed; 12 Dec 2026 on Ram's request: ALL new videos use the hand-drawn whiteboard style, WITH the robot mascot explaining)
-Ram's reference: `automation/reference/whiteboard-style-reference.mp4` ("Claude vs ChatGPT", 1080x1920). WATCH IT (extract stills with ffmpeg) before the first build of a session. Rules:
-- Dotted cream paper (#FBFAF6, faint grey dots every 40 px). No navy panels, no photos. Everything looks hand-sketched: wobbly black outlines (double stroke), grey diagonal-hatch fills, yellow (#F2B01C) marker-hatch banners with grey folded ribbon tails.
-- A tall virtual page that the camera scrolls down as new things are drawn; the last scene zooms out so the whole page is visible. Elements are drawn on (left-to-right wipe) in step with the voice; icons pop in.
-- Title banner first (CAPS, Kalam Bold), a short subtitle in Patrick Hand with one *keyword* in bold with a yellow marker underline. Then 4-5 simple visual beats (speech bubbles, icon boxes, cards with a yellow header ribbon and orange bullets, arrows), then a punchline line (e.g. "Pick by the JOB, not the hype.") and the end text "Simple AI Explainers / Follow for more AI, explained simply."
-- THE ROBOT EXPLAINS every video: Ram's chibi white robot (round head, big blue-ringed eyes, orange antenna ball, orange chest dots), drawn sketchy in the same ink style, stands bottom-left on screen the whole time (built into the renderer; `"robot": true` is the default). It waves at the start and end, blinks, bobs, and its mouth moves with the voice-over loudness (taken from the audio automatically). Never remove it.
-- The taped paper note (Patrick Hand, auto-wrapped, max 2-3 lines of ~28 characters) sits to the right of the robot like its speech and shows the spoken sentence; it swaps for every sentence. Keep all page drawing between screen y 120 and 1480 so neither the robot nor the note covers it (the zoom-out at the end must also fit in that band).
-- Fonts live in `automation/fonts/` (Patrick Hand, Kalam). Renderer: `automation/whiteboard/render_whiteboard.py` (read its docstring; `example_spec.json` is a working sample). Build a `spec.json` per topic: elements (banner, text, bubble, card, icon, arrow, check, circle) with `at`/`dur` timings synced to the voice-over, a camera path, captions. Render 1080x1920, 30 fps, about 1 min per 10 s of video on 2 cores.
-- Test with `--stills t1,t2,...` first and LOOK at the PNGs (Read them): no overlaps, nothing clipped or behind the caption note, spelling right; then render the full mp4 once. The old navy-style renderer (`example-day3/`) is kept only for Days 1-3 and must NOT be used for new videos.
-- Script: ~95 words, 35-40 s spoken. Hook in the first sentence, 5-6 simple ideas, plain words. Tone: "AI is just math wired like a brain. Here's how. ..."
+## Style (fixed; 15 Dec 2026 on Ram's request: ALL videos use the "reel motion" style; it replaces the whiteboard style)
+Reference: Ram's Brands Tailer reel, adapted in `WiFi Explained.mp4` and `How Does AI Learn Explained.mp4`. Extract a few stills with ffmpeg and LOOK at them before the first build of a session. Renderer: `automation/reel/` (read its README; working examples in `automation/reel/examples/`). Rules:
+- 1080x1920, 30 fps. One scene per spoken sentence (or two short ones). Each scene is a full colour block over a faint dot grid: orange / white / blue, never the same colour twice in a row. A small "Simple AI Explainers" badge stays top-left.
+- Each scene has a two-line headline (small light line, big bold keyword line, 2-4 words each) that builds word by word (blur to sharp, drifting up), then a hero illustration that literally shows the sentence (drawn in code, flat glossy shapes with soft shadows: target and arrows for "practices", a QR code built from modules, sliders nudging, a router with waves, etc.). Keep hero art between screen y 560 and 1100 and headlines above y 520.
+- The robot mascot stands bottom-centre in every scene (cream head, orange ear cups, big blue eyes, orange antenna ball; blinks and bobs, mouth follows the voice-over loudness, waves at the start and in the outro). Never remove it.
+- A dark caption pill at the bottom shows the spoken sentence word by word with orange keywords (hidden in the outro).
+- Transitions fill the pauses between sentences (about 0.5 s) and are object-driven: `zoom` (hero zooms past the camera with zoom blur), `ring` (circle wipe), `pushx`, `pushy`, `wipe`. Do not repeat one twice in a row.
+- Outro scene (navy): orange card "Simple AI Explainers" + "Follow for more AI, explained simply." The outro line MUST be voiced: generate it as a separate Jessica clip and append it to the voice-over, so the audio covers the whole outro scene (an existing clip of it can be cut from `How Does AI Learn Explained.mp4`, 26.5 s to 29.7 s).
+- Script: ~95 words, 35-40 s spoken. Hook in the first sentence, 5-6 simple ideas, plain words.
+- Build: write `video.py` (copy an example): `CONFIG` with `audio` (final voice-over wav), `voice_end`, `dur` (audio length + about 0.8 s), `sentences` [(start, end, text, [keywords])] from `ffmpeg silencedetect` or ElevenLabs timestamps, `starts` (each scene start = its sentence start minus 0.03 s; last entry = outro start), `scenes` (dict bg/small/big/hero/labels) and `trans`. Then `python3 -I automation/reel/run.py video.py stills <8-10 times>` and Read `sheet.png`: no overlaps, nothing clipped, spelling right; then `python3 -I automation/reel/run.py video.py make "<Title> Explained.mp4"`.
+- The old whiteboard renderer (`automation/whiteboard/`) and navy renderer (`example-day3/`) are kept for reference only and must NOT be used for new videos.
 
 ## Voice
 ElevenLabs `creative_generate_speech`, model `eleven_v4`, voice "Jessica" voice_id `cgSgspJ2msm6clMCkdW9`. Generate the main script, then a short separate clip "Follow for more AI, explained simply." and splice it after the main audio with a 0.25 s gap (see Day 3: ffmpeg atrim + adelay + amix/concat). Download audio from the elevenlabsusercontent.com URL in the result.
@@ -21,9 +22,9 @@ Timing (also drives when the robot talks): find pauses with `ffmpeg silencedetec
 
 ## Build steps (video)
 1. Write script; generate audio; assemble final_vo.mp3.
-2. Write spec.json for the whiteboard renderer (see Style), set `audio` to final_vo.mp3 and `duration` to audio length + 0.6 s.
-3. `python3 automation/whiteboard/render_whiteboard.py spec.json stills.mp4 --stills ...` at ~8 times across the video and LOOK at them (Read the png): no overlap, nothing clipped or hidden by the caption note, spelling right. Fix and repeat.
-4. Render the full video: `python3 automation/whiteboard/render_whiteboard.py spec.json "<Title> Explained.mp4"` (muxes the AAC audio). Check duration with ffprobe.
+2. Write `video.py` for the reel renderer (see Style), `audio` = final_vo.wav (voice-over incl. the voiced outro line), `dur` = audio length + 0.8 s.
+3. Render stills at ~8-10 times across the video with `run.py ... stills` and LOOK at `sheet.png` (Read the png). Fix and repeat.
+4. Render the full video with `run.py ... make "<Title> Explained.mp4"` (muxes the AAC audio). Check duration with ffprobe and that the last 3 seconds have audio.
 5. QA contact sheet of ~8 frames across the final mp4 before publishing.
 
 ## Thumbnail
