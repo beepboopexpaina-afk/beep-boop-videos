@@ -35,7 +35,7 @@
   "day": 6,
   "date": "2026-12-17",
   "topic": "How does autocorrect know what you meant?",
-  "status": "todo",
+  "status": "produced",
   "hook": "Your keyboard is a tiny AI guessing your next word.",
   "comment_question": "Autocorrect on or off?"
  },
