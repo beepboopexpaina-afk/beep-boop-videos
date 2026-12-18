@@ -1,0 +1,31 @@
+{
+ "day": 8,
+ "date": "2026-12-19",
+ "topic": "How does AI turn your voice into text?",
+ "video_url": "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/Voice%20to%20Text%20Explained.mp4",
+ "thumbnail_url": "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/Voice%20to%20Text%20Explained%20Thumbnail.jpg",
+ "youtube": {
+  "title": "How Does AI Turn Your Voice Into Text?",
+  "description": "AI doesn't hear words. It sees sound shapes. Your voice makes waves in the air, a microphone turns them into numbers, and the AI slices them into tiny pieces. Each piece becomes a picture of its pitches, which it matches to sounds it learned from huge amounts of recorded speech. Then the likeliest sentence wins. So voice typing isn't hearing you. It's matching patterns.\n\nFollow for more AI, explained simply.\n\n#VoiceTyping #HowItWorks #AIExplained #Shorts",
+  "tags": [
+   "voice typing",
+   "speech to text",
+   "how does voice typing work",
+   "speech recognition",
+   "AI explained",
+   "tech explained",
+   "how it works",
+   "Shorts"
+  ]
+ },
+ "reel_caption": "AI doesn't hear words. It sees sound shapes. 🤖 Your voice makes waves, a microphone turns them into numbers, and the AI slices them into tiny pieces, turns each into a picture of its pitches, and matches those to sounds it learned from recorded speech. Follow for more simple AI explainers!\n#ai #aiexplained #howitworks #voicetyping\nDo you use voice typing? Yes or no?",
+ "carousel_urls": [
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-voice/voice_1.jpg",
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-voice/voice_2.jpg",
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-voice/voice_3.jpg",
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-voice/voice_4.jpg",
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-voice/voice_5.jpg",
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-voice/voice_6.jpg"
+ ],
+ "carousel_caption": "How does AI turn your voice into text? 🤖 It doesn't hear words. It slices sound into tiny pieces, turns each into a sound shape, and matches the shapes to sounds it learned from recorded speech. The likeliest sentence wins. Save this for later. Follow for more simple AI explainers 🤖\n#ai #aiexplained #howitworks #voicetyping\nDo you use voice typing? Yes or no?"
+}
