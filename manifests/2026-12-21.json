@@ -1,0 +1,31 @@
+{
+ "day": 10,
+ "date": "2026-12-21",
+ "topic": "What is RAG?",
+ "video_url": "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/RAG%20Explained.mp4",
+ "thumbnail_url": "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/RAG%20Explained%20Thumbnail.jpg",
+ "youtube": {
+  "title": "How Does AI Look Things Up Before It Answers? (RAG)",
+  "description": "RAG lets AI look things up before it answers. A normal AI answers only from what it learned in training, so its knowledge can be old and it can't see your own files. With RAG, the AI first searches a library of documents, pulls out the pages that match your question, then reads them and writes an answer from those facts. The result: fresher answers that are easier to check.\n\nFollow for more AI, explained simply.\n\n#AIExplained #RAG #HowItWorks #Shorts",
+  "tags": [
+   "what is RAG",
+   "retrieval augmented generation",
+   "AI explained",
+   "how AI works",
+   "AI looks things up",
+   "chatbot",
+   "tech explained",
+   "Shorts"
+  ]
+ },
+ "reel_caption": "What is RAG? It lets AI look things up before it answers. 📚 A normal AI only knows what it learned in training, so it can be out of date and can't see your files. With RAG, it searches documents, pulls the best pages, then answers from those facts. Follow for more simple AI explainers!\n#ai #aiexplained #howitworks #rag",
+ "carousel_urls": [
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-rag/rag_1.jpg",
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-rag/rag_2.jpg",
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-rag/rag_3.jpg",
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-rag/rag_4.jpg",
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-rag/rag_5.jpg",
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-rag/rag_6.jpg"
+ ],
+ "carousel_caption": "What is RAG? 🤖 It lets AI look things up before it answers. Normal AI only knows its training, which can be old. RAG searches documents, pulls the best pages, and answers from those facts. Save this for later. Follow for more simple AI explainers 🤖\n#ai #aiexplained #howitworks #rag"
+}
