@@ -1,0 +1,32 @@
+{
+ "day": 12,
+ "date": "2026-12-23",
+ "topic": "Does AI really think?",
+ "video_url": "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/AI%20Think%20Explained.mp4",
+ "thumbnail_url": "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/AI%20Think%20Explained%20Thumbnail.jpg",
+ "youtube": {
+  "title": "AI Isn't Thinking the Way You Do (Here's Why)",
+  "description": "Does AI really think? Not the way you do. AI learns patterns from huge amounts of text. Then it predicts the most likely next word, again and again, so its answers sound like thinking. But it has no feelings and no life experience of its own. It's a very fast pattern finder, not a person.\n\nFollow for more AI, explained simply.\n\n#AIExplained #DoesAIThink #HowItWorks #Shorts",
+  "tags": [
+   "does AI think",
+   "can AI think",
+   "how AI works",
+   "AI explained",
+   "AI predicts next word",
+   "chatbot",
+   "LLM",
+   "tech explained",
+   "Shorts"
+  ]
+ },
+ "reel_caption": "Does AI really think? 🤔 Not the way you do. It learns patterns from huge amounts of text, then predicts the most likely next word, again and again. The answer sounds like thinking, but it has no feelings or life experience. It's a very fast pattern finder. Follow for more simple AI explainers!\n#ai #aiexplained #howitworks #doesaithink",
+ "carousel_urls": [
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-think/think_1.jpg",
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-think/think_2.jpg",
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-think/think_3.jpg",
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-think/think_4.jpg",
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-think/think_5.jpg",
+  "https://raw.githubusercontent.com/beepboopexpaina-afk/beep-boop-videos/main/carousel-think/think_6.jpg"
+ ],
+ "carousel_caption": "Does AI really think? 🤖 Not the way you do. It learns patterns, predicts the next word, and repeats. No feelings, no life story: just a very fast pattern finder. Save this for later. Follow for more simple AI explainers 🤖\n#ai #aiexplained #howitworks #doesaithink"
+}
