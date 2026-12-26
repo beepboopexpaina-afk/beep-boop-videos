@@ -104,7 +104,8 @@
   "day": 16,
   "date": "2026-12-27",
   "topic": "What is MCP?",
-  "status": "todo"
+  "status": "todo",
+  "note": "Video \"What Is MCP Explained.mp4\" and carousel-mcp/ are made and QA-checked (26 Dec). Thumbnail NOT made: Higgsfield out of credits. No manifest yet: add thumbnail, then write manifests/2026-12-27.json and set status to produced."
  },
  {
   "day": 17,
