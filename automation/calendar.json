@@ -111,7 +111,8 @@
   "day": 17,
   "date": "2026-12-28",
   "topic": "Prompts vs context",
-  "status": "todo"
+  "status": "todo",
+  "note": "Video \"Prompts vs Context Explained.mp4\" and carousel-context/ are made and QA-checked (27 Dec). Thumbnail NOT made: Higgsfield out of credits (0.5 left, cheapest image 0.75). No manifest yet: add thumbnail, then write manifests/2026-12-28.json and set status to produced."
  },
  {
   "day": 18,
