@@ -118,7 +118,8 @@
   "day": 18,
   "date": "2026-12-29",
   "topic": "What is multimodal AI?",
-  "status": "todo"
+  "status": "todo",
+  "note": "Video \"Multimodal AI Explained.mp4\" and carousel-multimodal/ are made and QA-checked (28 Dec). Thumbnail NOT made: Higgsfield out of credits (0.5 left, cheapest image 0.75). No manifest yet: add thumbnail, then write manifests/2026-12-29.json and set status to produced."
  },
  {
   "day": 19,
