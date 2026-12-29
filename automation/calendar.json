@@ -125,7 +125,8 @@
   "day": 19,
   "date": "2026-12-30",
   "topic": "5 AI myths busted",
-  "status": "todo"
+  "status": "todo",
+  "note": "Video \"5 AI Myths Explained.mp4\" (source in automation/reel/examples/day19-myths) and carousel-myths/ are made and QA-checked (29 Dec). Thumbnail NOT made: Higgsfield out of credits (0.5 left, cheapest image 0.75). No manifest yet: add thumbnail, then write manifests/2026-12-30.json and set status to produced."
  },
  {
   "day": 20,
