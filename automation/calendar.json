@@ -132,7 +132,8 @@
   "day": 20,
   "date": "2026-12-31",
   "topic": "What is a system prompt?",
-  "status": "todo"
+  "status": "todo",
+  "note": "Video \"System Prompt Explained.mp4\" (source in automation/reel/examples/day20-system-prompt) and carousel-sysprompt/ are made and QA-checked (30 Dec). Thumbnail NOT made: Higgsfield out of credits (0.5 left, cheapest image 0.75). No manifest yet: add thumbnail, then write manifests/2026-12-31.json and set status to produced."
  },
  {
   "day": 21,
